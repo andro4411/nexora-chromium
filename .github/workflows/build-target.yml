@@ -7,7 +7,7 @@ on:
   workflow_call:
     inputs:
       target:
-        description: "Build target: macos-arm64 | macos-x64 | linux-x64 | linux-arm64 | windows-x64"
+        description: "Build target: windows-x64"
         required: true
         type: string
       also_targets:
@@ -277,7 +277,7 @@ jobs:
           set -euo pipefail
           target=macos-x64
           version="$(tr -d '[:space:]' < build/CHROMIUM_VERSION)"
-          archive="apostate-$version-$target.zip"
+          archive="nexora-$version-$target.zip"
           python3 -c 'import json,sys; sys.exit(0 if sys.argv[1] in json.load(open(".github/release/artifact-policy.json"))["artifacts"]["filenames"] else "release policy does not name " + sys.argv[1])' "$archive"
           rm -rf "$APOSTATE_WORKSPACE/src/out/$APOSTATE_TARGET"
           bash scripts/configure.sh "$target"
