@@ -54,7 +54,12 @@ jobs:
           [ "$CONFIRMATION" = true ] || { echo "workflow_dispatch requires confirm=true" >&2; exit 1; }
           tag="$REQUESTED_TAG"
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-            echo "release must use a version tag such as v1.2.3" >&2
+            echo "release must use a version tag such as v0.0.1" >&2
+            exit 1
+          }
+          expected_version="$(python3 -c 'import json; print(json.load(open(".github/release/artifact-policy.json", encoding="utf-8"))["manifest_contract"]["package_version"])')"
+          [ "$tag" = "v$expected_version" ] || {
+            echo "release tag $tag does not match the configured NEXORA Chromium binary version v$expected_version" >&2
             exit 1
           }
           # No GPG verification. The trust root is push access to this
