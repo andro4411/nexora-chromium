@@ -18,7 +18,7 @@ usage() {
   cat >&2 <<'EOF'
 usage: scripts/package-artifact.sh <target> <archive-path>
 
-  target        macos-arm64 | macos-x64 | linux-x64 | linux-arm64 | windows-x64
+  target        windows-x64 (the only published release target)
   archive-path  .tar.zst or .zip path to write. The payload manifest is
                 written beside it as <archive-path>.manifest.json and the
                 staging directory as <archive-path-without-extension>/.
@@ -33,6 +33,14 @@ ARCHIVE="${2:-}"
 
 POLICY="$REPO_ROOT/.github/release/artifact-policy.json"
 [ -f "$POLICY" ] || die "missing release policy: $POLICY"
+
+# Refuse unpublished targets before staging or writing any archive.
+python3 - "$POLICY" "$TARGET" <<'PY'
+import json, pathlib, sys
+policy = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+if sys.argv[2] not in policy["manifest_contract"]["platforms"]:
+    raise SystemExit(f"{sys.argv[2]} is not a release platform in {sys.argv[1]}")
+PY
 
 # Windows path separators are written with '/' here. The runner's POSIX layer
 # accepts them, and the staged layout is identical either way.
