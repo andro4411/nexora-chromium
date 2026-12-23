@@ -7,7 +7,7 @@ Each release publishes browser archives for Linux x64, Linux arm64, macOS arm64 
 
 ## NEXORA Chromium 159.0.8154.34 build 1
 
-Not released yet. Planned as `v159.0.8154.34-aliasmode.1` with Windows x64, Linux x64, macOS arm64 and, for the first time, macOS x64 (Intel) archives. On Windows and Linux a seed presents the same machine as in 155.0.8059.85 build 5: for 200 seeds per persona, with and without the app's launch switches, the composed profile and the `--fingerprint-explain` report were identical on a Windows and on a Linux host, except for the browser version. The macOS archives are not gated for this yet, and they do not contain the three changes marked below as not on macOS.
+Not released yet. The original multi-platform plan was superseded by NEXORA's release sequence: `v0.0.1`, with a Windows x64 archive only. Fingerprint behavior and the Chromium engine version are tracked separately.
 
 - **Chromium 159.** Built on Chromium 159.0.8154.34. The User-Agent reads `Chrome/159.0.0.0`, and the brand lists and full version are 159's.
 - **Host GPU.** [`--fingerprint-gpu-host`](/reference/switches#fingerprint-gpu-host) presents the host's own GPU: WebGL strings, limits, extensions and precisions, the WebGPU adapter and hardware video decoders. Every other surface is composed as without it. It is for hosts whose GPU has no family in the table, such as an AMD GPU on Windows, an Intel or AMD GPU on Linux, and Intel Macs. It applies only to a persona of the host's own OS; for any other persona the browser ignores it and says so on stderr. A launch without the switch is unchanged.

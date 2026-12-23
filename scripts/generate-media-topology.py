@@ -140,7 +140,7 @@ SOURCE = (
     "Camoufox launcher), via scripts/generate-media-topology.py"
 )
 NOTE = (
-    "DERIVED, NOT MEASURED ON CHROME: drawn from the device model AliasMode "
+    "DERIVED, NOT MEASURED ON CHROME: drawn from the device model NEXORA "
     "Firefox uses, with Chrome's label forms and the machine class's chassis. "
     "Camera size classes and facing are from product specifications."
 )

@@ -6,7 +6,7 @@ in onicecandidate (patches 0073 and 0164). getStats() describes the same
 candidates from the candidate objects themselves, so its local-candidate
 entries still gave the real addresses: the machine's public IPv4 and
 IPv6 from the STUN answer, and with mDNS off its LAN address as host
-address and related address (aliasmode/aliasmode#309). CreepJS reads
+address and related address (the earlier implementation test). CreepJS reads
 them there.
 
 The stats collector now applies the same rule as the SDP: a local host
