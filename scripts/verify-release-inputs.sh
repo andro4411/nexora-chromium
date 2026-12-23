@@ -47,7 +47,7 @@ policy="$REPO_ROOT/.github/release/artifact-policy.json"
 [ -f "$policy" ] || { echo "missing release policy: $policy" >&2; exit 1; }
 
 # Publication requires exactly the platforms the release actually built -- the
-# set scripts/resolve-build-targets.sh resolved from APOSTATE_BUILD_TARGETS --
+# set scripts/resolve-build-targets.sh resolved from NEXORA_BUILD_TARGETS --
 # not every platform the policy knows how to name. Demanding the full policy
 # set means a repository without a runner for every platform can never publish
 # anything. Each platform must still be one the policy recognises, and every
@@ -87,7 +87,7 @@ required = set(contract["required_fields"])
 by_artifact = {}
 for name in policy["artifacts"]["filenames"]:
     matches = [p for p in contract["platforms"]
-               if name.startswith(f"apostate-{contract['chromium_version']}-{p}.")]
+               if name.startswith(f"nexora-{contract['chromium_version']}-{p}.")]
     if len(matches) != 1:
         raise SystemExit(f"release policy artifact {name} does not name exactly one platform: {matches}")
     by_artifact[name] = matches[0]
