@@ -11,7 +11,7 @@ A release is a GitHub release that holds one archive and one manifest per platfo
   <Step title="Prepare the last commit">
     In the commit you will tag:
 
-    - Set the new version in all five places: `python/pyproject.toml`, `python/apostate/config.py`, `npm/package.json`, `npm/src/index.ts` and `.github/release/artifact-policy.json` (`package_version`).
+    - Set the NEXORA Chromium **binary release version** only in `.github/release/artifact-policy.json` (`manifest_contract.package_version`). The first release is `0.0.1`; the next compatible patch releases are `0.0.2`, `0.0.3`, and so on. Increment the PATCH number for each compatible update. The Python and Node launcher versions in `python/pyproject.toml`, `python/apostate/config.py`, `npm/package.json` and `npm/src/index.ts` are independent; keep them at or above the binary release version rather than lowering them to match.
     - Refresh the patch digests in `build/MANIFEST.lock`. The command rewrites `patch_series_sha256` and `patch_contents_sha256` and nothing else, so run it after the last patch edit.
     - Mark the release manifests the packages carry as unpublished, with `python3 scripts/sync-packages.py --unpublish`. They still hold the previous release's digests, and `--check` fails while they do. After the build, `--release` writes the new ones ([Publish the packages](#publish-the-packages)).
     - If the composed profiles changed, [refresh the golden digests](#refresh-the-golden-profile-digests).
@@ -40,7 +40,7 @@ A release is a GitHub release that holds one archive and one manifest per platfo
     Tag that commit `vMAJOR.MINOR.PATCH` and push the tag:
 
     ```bash
-    git tag -a v0.4.4 -m 'Apostate 0.4.4'
+    git tag -a v0.0.1 -m 'NEXORA Chromium 0.0.1'
     git push origin v0.4.4
     ```
   </Step>
@@ -53,8 +53,8 @@ A release is a GitHub release that holds one archive and one manifest per platfo
     Download the archives, launch each on its platform, and launch the Linux archives in a GPU-less container as well. Then publish the release:
 
     ```bash
-    gh release download v0.4.4 -D ./apostate-release
-    gh release edit v0.4.4 --draft=false
+    gh release download v0.0.1 -D ./nexora-release
+    gh release edit v0.0.1 --draft=false
     ```
   </Step>
 
@@ -66,7 +66,7 @@ A release is a GitHub release that holds one archive and one manifest per platfo
 The repository variable `APOSTATE_BUILD_TARGETS`, a comma-separated list such as `macos-arm64,linux-x64`, limits a release to those platforms. Unset, it means all four. To rebuild an existing tag, run the workflow by hand with that tag as `release_tag` and `confirm` set to true:
 
 ```bash
-gh workflow run release.yml -f release_tag=v0.4.4 -f confirm=true
+gh workflow run release.yml -f release_tag=v0.0.1 -f confirm=true
 ```
 
 The optional `targets` input names the platforms for that run and overrides the variable, for example `-f targets=windows-x64,linux-x64,macos-arm64,macos-x64`.
@@ -162,8 +162,8 @@ Do not replace a published archive with different bytes. Cut a new version.
 The packages download the browser and check it against a manifest they carry. To give them the new release's digests:
 
 ```bash
-gh release download v0.4.4 -D ./apostate-release
-python3 scripts/sync-packages.py --release ./apostate-release --tag v0.4.4
+gh release download v0.0.1 -D ./nexora-release
+python3 scripts/sync-packages.py --release ./nexora-release --tag v0.0.1
 ```
 
 `sync-packages.py` hashes every archive again, checks each manifest against the release policy, and writes `release-manifest.json` into `python/apostate/assets/` and `npm/assets/`. It also copies the profile schema, the catalogue, the country-to-locale table and the font packs into both packages. Commit the changes, then build and publish both packages. The Python commands need the `build` and `twine` packages from PyPI.
