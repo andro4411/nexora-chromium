@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       targets:
-        description: "Comma-separated targets to build; overrides the APOSTATE_BUILD_TARGETS variable"
+        description: "Comma-separated targets to build; overrides the NEXORA_BUILD_TARGETS variable"
         required: false
         type: string
         default: ""
@@ -16,7 +16,7 @@ permissions:
 # This is cost control: a full Chromium build per target is expensive, so two
 # overlapping nightly runs must never be in flight at once.
 concurrency:
-  group: apostate-build
+  group: nexora-build
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +37,7 @@ jobs:
         id: resolve
         env:
           REQUESTED_TARGETS: ${{ inputs.targets }}
-          CONFIGURED_TARGETS: ${{ vars.APOSTATE_BUILD_TARGETS }}
+          CONFIGURED_TARGETS: ${{ vars.NEXORA_BUILD_TARGETS }}
         shell: bash
         run: bash scripts/resolve-build-targets.sh >> "$GITHUB_OUTPUT"
       - name: Report resolved targets
