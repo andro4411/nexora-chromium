@@ -30,9 +30,9 @@ When the browser refuses a value, it prints `apostate: <reason>` on stderr and e
 | [`--fingerprint-noise`](#fingerprint-noise) | none | off |
 | [`--fingerprint-geolocation`](#fingerprint-geolocation) | latitude, longitude and accuracy | stock geolocation |
 | [`--apostate-profile`](#apostate-profile) | base64-encoded profile JSON | none |
-| [`--aliasmode-window-label`](#aliasmode-window-label) | text | none |
-| [`--aliasmode-keep-alive`](#aliasmode-keep-alive) | none | off |
-| [`--aliasmode-closed-loopback-ports`](#aliasmode-closed-loopback-ports) | ports and port ranges | none |
+| [`--nexora-window-label`](#nexora-window-label) | text | none |
+| [`--nexora-keep-alive`](#nexora-keep-alive) | none | off |
+| [`--nexora-closed-loopback-ports`](#nexora-closed-loopback-ports) | ports and port ranges | none |
 
 The Python and Node packages refuse a switch that starts with `--fingerprint` and is not in this table, and a switch within two edits of one in it, such as `--fingeprint-platform`. The browser itself ignores an unknown switch, as Chromium does.
 
@@ -301,9 +301,9 @@ The browser also uses this switch itself. It passes the composed profile to ever
 
 ## Window label
 
-### `--aliasmode-window-label`
+### `--nexora-window-label`
 
-Puts the text in front of the title the operating system shows for every browser window and every popup a page opens, so windows of different profiles can be told apart in the taskbar. The window of a page titled `Inbox` with `--aliasmode-window-label="Work · #3 —"` is titled `Work · #3 — Inbox - Chromium` on Windows.
+Puts the text in front of the title the operating system shows for every browser window and every popup a page opens, so windows of different profiles can be told apart in the taskbar. The window of a page titled `Inbox` with `--nexora-window-label="Work · #3 —"` is titled `Work · #3 — Inbox - Chromium` on Windows.
 
 - **Default.** No label.
 - Only the native window title changes. `document.title`, the tab strip and the saved session stay as they were, so a page cannot read the label.
@@ -312,7 +312,7 @@ Puts the text in front of the title the operating system shows for every browser
 
 ## Keep alive
 
-### `--aliasmode-keep-alive`
+### `--nexora-keep-alive`
 
 Keeps the browser running after its last window closes, until [`Browser.close`](https://chromedevtools.github.io/devtools-protocol/tot/Browser/#method-close) or the end of the process. A launcher can then still read the profile over the remote debugging connection, for example its cookies with `Storage.getCookies`, when the user closes the last window. Without the switch the browser exits with its last window on Windows and Linux.
 
@@ -324,11 +324,11 @@ Keeps the browser running after its last window closes, until [`Browser.close`](
 
 ## Closed local ports
 
-### `--aliasmode-closed-loopback-ports`
+### `--nexora-closed-loopback-ports`
 
 Makes ports on this computer's loopback addresses answer a web page as closed ports do, so a page cannot find the services that listen there, such as the launcher's own.
 
-- **Value.** A comma list of ports and ranges, such as `--aliasmode-closed-loopback-ports=9222,9333-9340`. An entry that is not a port from 1 to 65535 or a range `FIRST-LAST` is logged and ignored.
+- **Value.** A comma list of ports and ranges, such as `--nexora-closed-loopback-ports=9222,9333-9340`. An entry that is not a port from 1 to 65535 or a range `FIRST-LAST` is logged and ignored.
 - **Default.** None. Without the switch, every port answers as in stock Chrome.
 - A page's request to a listed port on `127.0.0.1` to `127.255.255.255`, `[::1]` or `localhost` goes to a port the browser holds open and never accepts on. The operating system refuses it as it refuses any closed port, so the page gets the error and the timing of a port nothing listens on, and the service on the listed port never sees a connection.
 - It covers `fetch`, `XMLHttpRequest`, subresources, frames, CORS preflights, WebSockets and TURN over TCP and TLS.

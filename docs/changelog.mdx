@@ -5,7 +5,7 @@ description: "What changed in each Apostate release, newest first."
 
 Each release publishes browser archives for Linux x64, Linux arm64, macOS arm64 and Windows x64 on [GitHub Releases](https://github.com/heretic-tech/apostate/releases). 0.5.1 is built on Chromium 155.0.8059.31. Releases up to 0.4.4 are built on Chromium 152.0.7977.83. The Python package (`apostate` on PyPI) and the Node package (`@heretic-tech/apostate` on npm) are released with the same version number when their code changes.
 
-## AliasMode Chromium 159.0.8154.34 build 1
+## NEXORA Chromium 159.0.8154.34 build 1
 
 Not released yet. Planned as `v159.0.8154.34-aliasmode.1` with Windows x64, Linux x64, macOS arm64 and, for the first time, macOS x64 (Intel) archives. On Windows and Linux a seed presents the same machine as in 155.0.8059.85 build 5: for 200 seeds per persona, with and without the app's launch switches, the composed profile and the `--fingerprint-explain` report were identical on a Windows and on a Linux host, except for the browser version. The macOS archives are not gated for this yet, and they do not contain the three changes marked below as not on macOS.
 
@@ -13,29 +13,29 @@ Not released yet. Planned as `v159.0.8154.34-aliasmode.1` with Windows x64, Linu
 - **Host GPU.** [`--fingerprint-gpu-host`](/reference/switches#fingerprint-gpu-host) presents the host's own GPU: WebGL strings, limits, extensions and precisions, the WebGPU adapter and hardware video decoders. Every other surface is composed as without it. It is for hosts whose GPU has no family in the table, such as an AMD GPU on Windows, an Intel or AMD GPU on Linux, and Intel Macs. It applies only to a persona of the host's own OS; for any other persona the browser ignores it and says so on stderr. A launch without the switch is unchanged.
 - **Intel Macs.** A macOS x64 build. With `--fingerprint-gpu-host`, a macOS persona on an Intel Mac claims `x86` and the Mac's own GPU, as stock Chrome there does. Without the switch it composes as on Apple silicon: `arm` and an Apple GPU.
 - **Geolocation (not on macOS).** `--fingerprint-geolocation` makes `navigator.geolocation` answer with the profile's position once the page holds the permission, and starts no OS or network location provider.
-- **Closed loopback ports (not on macOS).** `--aliasmode-closed-loopback-ports` makes listed ports on `127.0.0.0/8`, `[::1]` and `localhost` answer a web page as a closed port does, so a page cannot find the launcher's open ports.
+- **Closed loopback ports (not on macOS).** `--nexora-closed-loopback-ports` makes listed ports on `127.0.0.0/8`, `[::1]` and `localhost` answer a web page as a closed port does, so a page cannot find the launcher's open ports.
 - **Media devices (not on macOS).** The persona's microphones, cameras and speakers are all that `enumerateDevices()` lists; the host's devices no longer show. A new device table is chosen with `--fingerprint-media-catalogue=2`; a seed without it keeps its old devices.
-- **WebRTC stats.** With [`--fingerprint-webrtc-ip`](/reference/switches#fingerprint-webrtc-ip), the local host and server-reflexive candidates that `getStats()` lists carry the given address, as in the SDP and `onicecandidate`. They gave the machine's real public address and, with mDNS off, its LAN address ([aliasmode#309](https://github.com/aliasmode/aliasmode/issues/309)).
+- **WebRTC stats.** With [`--fingerprint-webrtc-ip`](/reference/switches#fingerprint-webrtc-ip), the local host and server-reflexive candidates that `getStats()` lists carry the given address, as in the SDP and `onicecandidate`. They gave the machine's real public address and, with mDNS off, its LAN address .
 - **Linux archive.** The `chrome` binary is stripped of its symbol table, as Google Chrome's is. The archive's `build/MANIFEST.lock` records the stripped hash as `chrome.stripped`.
 
-## AliasMode Chromium 155.0.8059.85 build 5
+## NEXORA Chromium 155.0.8059.85 build 5
 
-Released 6 November 2026 as [`v155.0.8059.85-aliasmode.5`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v155.0.8059.85-aliasmode.5). Windows x64 and Linux x64 archives; the macOS archive follows. A seed presents the same machine as in build 4.
+Released 6 November 2026 as [`v155.0.8059.85-aliasmode.5`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.5). Windows x64 and Linux x64 archives; the macOS archive follows. A seed presents the same machine as in build 4.
 
 - **Canvas.** With [`--fingerprint-noise`](/reference/switches#fingerprint-noise), pixels written with `putImageData` read back as written until the next drawing call, also on a canvas that already holds drawn text or shapes. Build 4 changed about 9,000 bytes of a 64x64 palette written after a draw. Stock Chrome changes none.
 - **TLS.** The ClientHello no longer asks for server handshake padding (extension `0x12e0`). Google Chrome 156 on the stable channel sends no such extension, so the JA4 is `t13d1517h2_8daaf6152771_cb7bf5808d99` again. Builds since 155.0.8059.31 build 2 sent it, as Chrome for Testing does.
 - **Fonts on a Windows host.** A Windows persona on a Windows host shows Helvetica, drawn as Arial, as stock Chrome on Windows does. Before, only a Linux host showed it.
 - **Hidden windows on Windows.** A window that opens hidden, such as in a disconnected remote desktop session, gives its page its real `outerWidth` and `outerHeight`. Before, the page read the screen's available size until the window was shown.
 
-## AliasMode Chromium 155.0.8059.85 build 4
+## NEXORA Chromium 155.0.8059.85 build 4
 
-Released 26 October 2026 as [`v155.0.8059.85-aliasmode.4`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v155.0.8059.85-aliasmode.4). Windows x64 archive only. A seed presents the same machine as in build 3: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
+Released 26 October 2026 as [`v155.0.8059.85-aliasmode.4`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.4). Windows x64 archive only. A seed presents the same machine as in build 3: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
 
-- **Keep alive.** [`--aliasmode-keep-alive`](/reference/switches#aliasmode-keep-alive) keeps the browser running after its last window closes, with no window and no tray icon, until `Browser.close`. A launcher can read the profile's cookies and storage over the remote debugging connection after the user closes the last window. The startup window and session restore work as before. Pages cannot see the switch.
+- **Keep alive.** [`--nexora-keep-alive`](/reference/switches#nexora-keep-alive) keeps the browser running after its last window closes, with no window and no tray icon, until `Browser.close`. A launcher can read the profile's cookies and storage over the remote debugging connection after the user closes the last window. The startup window and session restore work as before. Pages cannot see the switch.
 
-## AliasMode Chromium 155.0.8059.85 build 3
+## NEXORA Chromium 155.0.8059.85 build 3
 
-Released 24 October 2026 as [`v155.0.8059.85-aliasmode.3`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v155.0.8059.85-aliasmode.3). Windows x64 archive only.
+Released 24 October 2026 as [`v155.0.8059.85-aliasmode.3`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.3). Windows x64 archive only.
 
 - **Languages.** `navigator.languages` lists the whole language list and `Accept-Language` is the last header of a request again, as in Chrome on the stable channel, which does not reduce Accept-Language. Build 2 followed Chrome for Testing, whose field-trial configuration turns the reduction on.
 - **Canvas.** With [`--fingerprint-noise`](/reference/switches#fingerprint-noise), each value of an anti-aliased pixel moves inside a band of values of its profile, so noise applied twice changes nothing. A read written back with `putImageData` reads back unchanged, and a `toDataURL` image decoded and read again equals a direct read; build 2 differed in about 1300 bytes. A 2D canvas that holds only what the page wrote, and any canvas under 16 pixels on a side, reads back exactly, so CreepJS no longer reports "pixel data modified". Alpha-only and rounded hashes still differ per profile.
@@ -43,30 +43,30 @@ Released 24 October 2026 as [`v155.0.8059.85-aliasmode.3`](https://github.com/al
 - **Fonts.** Every Windows seed shows the handwriting, supplemental-script, historic-script and CJK Extension B families, which every Windows install has, and answers "Franklin Gothic" as Windows does. Profiles differ instead by the Microsoft Office families (55% of seeds) and Windows language-feature families (3 to 12% each); a page sees those only where the computer has them.
 - **chrome.runtime.** No seed shows `chrome.runtime` to web pages any more; only extensions installed in the profile can, as in Chrome. Build 2 showed it for a quarter of seeds.
 
-## AliasMode Chromium 155.0.8059.85 build 2
+## NEXORA Chromium 155.0.8059.85 build 2
 
-Released 19 October 2026 as [`v155.0.8059.85-aliasmode.2`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v155.0.8059.85-aliasmode.2). Windows x64 archive only. Profiles on one computer no longer share the values below. Each value is fixed per seed, so a profile keeps it on every launch.
+Released 19 October 2026 as [`v155.0.8059.85-aliasmode.2`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.2). Windows x64 archive only. Profiles on one computer no longer share the values below. Each value is fixed per seed, so a profile keeps it on every launch.
 
 - **Text.** With [`--fingerprint-noise`](/reference/switches#fingerprint-noise), each installed font family draws and measures 1 to 4 parts per thousand larger or smaller. `measureText`, element and range rects, layout, SVG text and canvas text change together and agree with each other, in pages and in workers.
 - **Audio.** With `--fingerprint-noise`, oscillator wave tables and the compressor's makeup gain move by a few units in the last place. `OfflineAudioContext` output and `AnalyserNode` data differ per profile. An `AudioBuffer` a page writes reads back unchanged.
 - **Canvas.** The readback noise now moves colour and alpha of anti-aliased pixels, by up to two steps, so alpha-only and rounded hashes differ per profile too. On a 2D canvas only pixels at an edge between two colours move: solid fills, hard edges and grids of colours drawn pixel by pixel read back exactly, and CreepJS reports no canvas lie. A read of part of a canvas agrees with a read of all of it.
 - **Fonts and voices.** Four groups of rarely used Windows font families (handwriting, supplemental scripts, historic scripts, CJK Extension B) are optional packs that 70 to 75% of seeds show. The families pages rely on and those that mark a Windows version are always shown. Windows voice lists add one or two OneCore speech packs for about 60% of seeds. Windows seeds therefore present new font and voice lists; every other value of a seed is unchanged.
 
-## AliasMode Chromium 155.0.8059.85 build 1
+## NEXORA Chromium 155.0.8059.85 build 1
 
-Released 18 October 2026 as [`v155.0.8059.85-aliasmode.1`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v155.0.8059.85-aliasmode.1). Windows x64 archive only.
+Released 18 October 2026 as [`v155.0.8059.85-aliasmode.1`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.1). Windows x64 archive only.
 
 - **Chromium 155.0.8059.85.** The browser is Chromium 155.0.8059.85, the Chrome 155 release on Windows stable since 15 October 2026. Client hints report the full version 155.0.8059.85. The 155.0.8059.31 builds reported a version that never shipped to Windows stable. The User-Agent still reads `Chrome/155.0.0.0`.
 - **Seeds.** A seed presents the same machine as in 155.0.8059.31 build 2. `--fingerprint-explain` prints the same values except the `chromium` line and the tables digest on the `catalogue` line, which hashes the Chromium version.
 - **WebRTC without UDP.** With [`--fingerprint-webrtc-ip`](/reference/switches#fingerprint-webrtc-ip) set where no UDP socket can be opened, such as behind an HTTP proxy, the page gets a server-reflexive candidate with the given address. The browser answers its own STUN binding requests and sends nothing. Before, the page got no UDP candidate, and Pixelscan reported a WebRTC leak. The switch no longer replaces an mDNS name in a host candidate or a related address of `0.0.0.0`. See [WebRTC](/guides/webrtc#the-switches).
 - **Patches.** The other 143 patches apply to 155.0.8059.85 unchanged.
 
-## AliasMode Chromium 155.0.8059.31 build 2
+## NEXORA Chromium 155.0.8059.31 build 2
 
-Released 17 October 2026 as [`v155.0.8059.31-aliasmode.2`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v155.0.8059.31-aliasmode.2). Windows x64 archive only. A seed presents the same machine as in build 1: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
+Released 17 October 2026 as [`v155.0.8059.31-aliasmode.2`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.31-aliasmode.2). Windows x64 archive only. A seed presents the same machine as in build 1: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
 
 - **Scaled displays.** With `--force-device-scale-factor=N`, `devicePixelRatio`, the scale the page is drawn at and the `Sec-CH-DPR` header are all `N`. Build 1 kept the persona's ratio, so at `--force-device-scale-factor=1.5` a page read `devicePixelRatio` 1, was drawn at 1x and stretched, and looked blurred. See [A forced scale factor sets the pixel ratio](/known-gaps#a-forced-scale-factor-sets-the-pixel-ratio).
-- **Window label.** [`--aliasmode-window-label`](/reference/switches#aliasmode-window-label) puts a text in front of the native title of every browser window. Pages cannot read it.
+- **Window label.** [`--nexora-window-label`](/reference/switches#nexora-window-label) puts a text in front of the native title of every browser window. Pages cannot read it.
 - **TLS.** The ClientHello asks for server handshake padding, as Chrome's does, so its JA4 is Chrome 155's, `t13d1518h2_8daaf6152771_4980c97edce0`. Build 1 lacked the extension and read `t13d1517h2_8daaf6152771_cb7bf5808d99`.
 - **Languages.** As in Chrome, `navigator.languages` names only the first language, and navigations send `Accept-Language` right after `sec-ch-ua-platform`. Build 1 listed every language and sent the header after the other navigation headers.
 - **Network hints.** The `RTT`, `Downlink` and `ECT` headers of a navigation carry the persona's network, as JavaScript does. Build 1 sent the host's estimate.
