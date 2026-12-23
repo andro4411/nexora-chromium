@@ -1,11 +1,11 @@
-# AliasMode Chromium
+# NEXORA Chromium
 
-The open-source Chromium engine of [AliasMode](https://aliasmode.com/), the free
+The open-source Chromium engine of [NEXORA](https://nexora.com/), the free
 antidetect browser. Built on top of
 [Apostate](https://github.com/heretic-tech/apostate).
 
-[Releases](https://github.com/aliasmode/aliasmode-chromium/releases) ·
-[AliasMode](https://aliasmode.com) · [License](LICENSE)
+[Releases](https://github.com/andro4411/nexora-chromium/releases) ·
+[NEXORA](https://nexora.com) · [License](LICENSE)
 
 ## What it is
 
@@ -15,17 +15,17 @@ media devices, locale and timezone. The same seed gives the same machine on
 every launch, and pages read that machine from every context with no
 automation trace. Web-facing identity is Chrome's.
 
-The AliasMode desktop app uses it for the **AliasMode Chromium** option when
+The NEXORA desktop app uses it for the **NEXORA Chromium** option when
 you create a Chrome profile.
 
 ## Status
 
 | Platform | Build |
 | --- | --- |
-| Windows x64 | [`v159.0.8154.34-aliasmode.1`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v159.0.8154.34-aliasmode.1), built by AliasMode from this repository |
-| macOS arm64 | [`v159.0.8154.34-aliasmode.1`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v159.0.8154.34-aliasmode.1), built by AliasMode from this repository (ad-hoc signed) |
-| macOS x64 (Intel) | [`v159.0.8154.34-aliasmode.1`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v159.0.8154.34-aliasmode.1), built by AliasMode from this repository (ad-hoc signed) |
-| Linux x64 | [`v159.0.8154.34-aliasmode.1`](https://github.com/aliasmode/aliasmode-chromium/releases/tag/v159.0.8154.34-aliasmode.1), built by AliasMode from this repository |
+| Windows x64 | [`v159.0.8154.34-nexora.1`](https://github.com/andro4411/nexora-chromium/releases/tag/v159.0.8154.34-nexora.1), built by NEXORA from this repository |
+|  [`v159.0.8154.34-nexora.1`](https://github.com/andro4411/nexora-chromium/releases/tag/v159.0.8154.34-nexora.1), built by NEXORA from this repository (ad-hoc signed) |
+|  [`v159.0.8154.34-nexora.1`](https://github.com/andro4411/nexora-chromium/releases/tag/v159.0.8154.34-nexora.1), built by NEXORA from this repository (ad-hoc signed) |
+|  [`v159.0.8154.34-nexora.1`](https://github.com/andro4411/nexora-chromium/releases/tag/v159.0.8154.34-nexora.1), built by NEXORA from this repository |
 
 Each release names its source revision, and
 [`build/MANIFEST.lock`](build/MANIFEST.lock) records the Chromium commit,
@@ -67,7 +67,7 @@ SDK.
 ## Upstream updates
 
 The project linked above is the `upstream` remote. Upstream releases are
-merged deliberately on an update branch, keeping AliasMode's branding and
+merged deliberately on an update branch, keeping NEXORA's branding and
 packaging changes, then built, tested and reviewed before a new release.
 
 ## License
