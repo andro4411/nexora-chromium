@@ -226,3 +226,14 @@ jobs:
           # installs the committed lockfile exactly and nothing else.
           npm ci --prefix npm
           npm --prefix npm test
+
+  branding:
+    name: legacy brand reference scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Scan all tracked text files and paths
+        shell: bash
+        run: bash scripts/check-branding.sh
