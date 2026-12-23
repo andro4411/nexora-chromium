@@ -49,7 +49,7 @@ index 5587cf6..7d5ca9e 100644
 -    device::GeolocationSystemPermissionManager::SetInstance(
 -        device::SystemGeolocationSourceApple::
 -            CreateGeolocationSystemPermissionManager());
-+    // AliasMode: with --fingerprint-geolocation the position comes from the
++    // NEXORA: with --fingerprint-geolocation the position comes from the
 +    // switch, so the system permission is allowed and the operating system's
 +    // location services are never asked.
 +    std::unique_ptr<device::GeolocationSystemPermissionManager> manager =
@@ -90,7 +90,7 @@ index 04619a6..bf13d90 100644
 -    device::GeolocationSystemPermissionManager::SetInstance(
 -        device::SystemGeolocationSourceWin::
 -            CreateGeolocationSystemPermissionManager());
-+    // AliasMode: with --fingerprint-geolocation the position comes from the
++    // NEXORA: with --fingerprint-geolocation the position comes from the
 +    // switch, so the system permission is allowed and the operating system's
 +    // location services are never asked.
 +    std::unique_ptr<device::GeolocationSystemPermissionManager> manager =
@@ -123,7 +123,7 @@ index 0000000..bb5a292
 --- /dev/null
 +++ b/services/device/geolocation/fixed_location_provider.cc
 @@ -0,0 +1,135 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -264,7 +264,7 @@ index 0000000..048ab0a
 --- /dev/null
 +++ b/services/device/geolocation/fixed_location_provider.h
 @@ -0,0 +1,68 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -281,7 +281,7 @@ index 0000000..048ab0a
 +
 +namespace device {
 +
-+// AliasMode: serves the position --fingerprint-geolocation=<lat>,<lon>[,<m>]
++// NEXORA: serves the position --fingerprint-geolocation=<lat>,<lon>[,<m>]
 +// names, as a stationary device would report it, and never asks the host or
 +// the network where it is. One fix per start, 400 to 1200 ms after the
 +// provider is started (only for a granted page); altitude, heading and speed
@@ -348,7 +348,7 @@ index fc299cb..df8942e 100644
      return true;
    }
  
-+  // AliasMode: with --fingerprint-geolocation the fixed provider is the only
++  // NEXORA: with --fingerprint-geolocation the fixed provider is the only
 +  // one, so no platform or network provider is ever created and the host's
 +  // location services are never asked.
 +  custom_location_provider_ = FixedLocationProvider::CreateIfRequested();
@@ -386,7 +386,7 @@ index 0000000..1e4fca9
 --- /dev/null
 +++ b/services/device/public/cpp/geolocation/allowed_system_geolocation_source.cc
 @@ -0,0 +1,61 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -453,7 +453,7 @@ index 0000000..e832206
 --- /dev/null
 +++ b/services/device/public/cpp/geolocation/allowed_system_geolocation_source.h
 @@ -0,0 +1,52 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -469,7 +469,7 @@ index 0000000..e832206
 +
 +namespace device {
 +
-+// AliasMode: the system source of a launch with --fingerprint-geolocation.
++// NEXORA: the system source of a launch with --fingerprint-geolocation.
 +// Its position comes from the switch, so the operating system's location
 +// permission is reported as allowed and its location settings and services
 +// (CLLocationManager, WinRT Geolocator) are never touched. The site

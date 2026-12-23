@@ -1,6 +1,6 @@
 Subject: [PATCH] network: listed loopback ports answer as closed
 
---aliasmode-closed-loopback-ports=<ports and a-b ranges> makes the listed
+--nexora-closed-loopback-ports=<ports and a-b ranges> makes the listed
 ports on 127.0.0.0/8, [::1] and localhost answer a web page as a closed
 port does, so a page cannot find the launcher's or another local
 service's open ports by timing or by the error it gets.
@@ -33,9 +33,9 @@ index 4b015f9..f408fa5 100644
        // sockets are relayed through the configured proxy, sent directly, or
        // not created at all.
        "fingerprint-webrtc-udp",
-+      // AliasMode: read in the network service, where it closes the listed
++      // NEXORA: read in the network service, where it closes the listed
 +      // loopback ports to web pages.
-+      "aliasmode-closed-loopback-ports",
++      "nexora-closed-loopback-ports",
    };
    command_line->CopySwitchesFrom(browser_command_line, kCommonSwitchNames);
  
@@ -58,7 +58,7 @@ index 0000000..695761d
 --- /dev/null
 +++ b/services/network/closed_loopback_ports.cc
 @@ -0,0 +1,202 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -98,8 +98,8 @@ index 0000000..695761d
 +
 +namespace {
 +
-+constexpr char kAliasModeClosedLoopbackPorts[] =
-+    "aliasmode-closed-loopback-ports";
++constexpr char kNEXORAClosedLoopbackPorts[] =
++    "nexora-closed-loopback-ports";
 +
 +// Attempts at a port that is free on both 127.0.0.1 and [::1] before the
 +// sink settles for IPv4 alone.
@@ -119,11 +119,11 @@ index 0000000..695761d
 +  ClosedLoopbackPorts() {
 +    const base::CommandLine& command_line =
 +        *base::CommandLine::ForCurrentProcess();
-+    if (!command_line.HasSwitch(kAliasModeClosedLoopbackPorts)) {
++    if (!command_line.HasSwitch(kNEXORAClosedLoopbackPorts)) {
 +      return;
 +    }
 +    const std::string value =
-+        command_line.GetSwitchValueASCII(kAliasModeClosedLoopbackPorts);
++        command_line.GetSwitchValueASCII(kNEXORAClosedLoopbackPorts);
 +    for (std::string_view item : base::SplitStringPiece(
 +             value, ",", base::TRIM_WHITESPACE, base::SPLIT_WANT_NONEMPTY)) {
 +      const std::vector<std::string_view> bounds = base::SplitStringPiece(
@@ -134,7 +134,7 @@ index 0000000..695761d
 +          !base::StringToUint(bounds.front(), &first) ||
 +          !base::StringToUint(bounds.back(), &last) || first < 1 ||
 +          last > 65535 || first > last) {
-+        LOG(WARNING) << "--" << kAliasModeClosedLoopbackPorts << ": ignoring '"
++        LOG(WARNING) << "--" << kNEXORAClosedLoopbackPorts << ": ignoring '"
 +                     << item << "'";
 +        continue;
 +      }
@@ -201,7 +201,7 @@ index 0000000..695761d
 +    }
 +    // Port 0 is refused before any connection is tried, so a listed port
 +    // still never reaches its service.
-+    LOG(ERROR) << "--" << kAliasModeClosedLoopbackPorts
++    LOG(ERROR) << "--" << kNEXORAClosedLoopbackPorts
 +               << ": no loopback port could be bound";
 +  }
 +
@@ -266,7 +266,7 @@ index 0000000..efe63e5
 --- /dev/null
 +++ b/services/network/closed_loopback_ports.h
 @@ -0,0 +1,57 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -290,7 +290,7 @@ index 0000000..efe63e5
 +class ClientSecurityState;
 +}  // namespace mojom
 +
-+// AliasMode: --aliasmode-closed-loopback-ports=<ports and a-b ranges> makes
++// NEXORA: --nexora-closed-loopback-ports=<ports and a-b ranges> makes
 +// the listed ports on this machine's loopback addresses answer a web page as
 +// a closed port does. A request a page makes to one of them is sent to a port
 +// of the same loopback host that this process holds bound and never listens
@@ -339,8 +339,8 @@ index e88d8af..261f7ce 100644
      dest_host_port_pair =
          net::HostPortPair::FromIPEndPoint(remote_address.ip_address);
    }
-+  // AliasMode: TURN over TCP to a loopback port that
-+  // --aliasmode-closed-loopback-ports lists connects to a port that refuses
++  // NEXORA: TURN over TCP to a loopback port that
++  // --nexora-closed-loopback-ports lists connects to a port that refuses
 +  // it, as a closed port does.
 +  MaybeCloseLoopbackPort(dest_host_port_pair, network_anonymization_key);
  
@@ -362,8 +362,8 @@ index a03063d..dc5fea5 100644
    receiver_.set_disconnect_handler(
        base::BindOnce(&URLLoader::OnMojoDisconnect, base::Unretained(this)));
  
-+  // AliasMode: a page's request to a loopback port that
-+  // --aliasmode-closed-loopback-ports lists goes to a port that refuses it,
++  // NEXORA: a page's request to a loopback port that
++  // --nexora-closed-loopback-ports lists goes to a port that refuses it,
 +  // as a closed port does. The local network access prompt below still sees
 +  // the URL the page asked for.
    url_request_ = url_request_context_->CreateRequest(
@@ -390,8 +390,8 @@ index 016192d..3ffd449 100644
    handshake_client_.set_disconnect_handler(base::BindOnce(
        &WebSocket::OnConnectionError, base::Unretained(this), FROM_HERE));
  
-+  // AliasMode: a page's WebSocket to a loopback port that
-+  // --aliasmode-closed-loopback-ports lists connects to a port that refuses
++  // NEXORA: a page's WebSocket to a loopback port that
++  // --nexora-closed-loopback-ports lists connects to a port that refuses
 +  // it, as a closed port does.
 +  const GURL channel_url =
 +      MaybeCloseLoopbackPort(url, origin_, client_security_state_.get());

@@ -53,7 +53,7 @@ index eab87b7..9d90228 100644
 +    std::string address = candidate.address().ipaddr().ToString();
 +    bool address_overridden = false;
 +#if defined(WEBRTC_CHROMIUM_BUILD)
-+    // AliasMode: --fingerprint-webrtc-ip sets the address of local host and
++    // NEXORA: --fingerprint-webrtc-ip sets the address of local host and
 +    // server-reflexive candidates in the SDP (api/candidate.cc). The stats a
 +    // page reads with getStats() describe the same candidates, so they carry
 +    // the same address, or a page would read the real one here.
