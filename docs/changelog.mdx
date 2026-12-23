@@ -20,7 +20,7 @@ Not released yet. Planned as `v159.0.8154.34-aliasmode.1` with Windows x64, Linu
 
 ## NEXORA Chromium 155.0.8059.85 build 5
 
-Released 6 November 2026 as [`v155.0.8059.85-aliasmode.5`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.5). Windows x64 and Linux x64 archives; the macOS archive follows. A seed presents the same machine as in build 4.
+Released 6 November 2026 as an earlier legacy build. Windows x64 and Linux x64 archives; the macOS archive follows. A seed presents the same machine as in build 4.
 
 - **Canvas.** With [`--fingerprint-noise`](/reference/switches#fingerprint-noise), pixels written with `putImageData` read back as written until the next drawing call, also on a canvas that already holds drawn text or shapes. Build 4 changed about 9,000 bytes of a 64x64 palette written after a draw. Stock Chrome changes none.
 - **TLS.** The ClientHello no longer asks for server handshake padding (extension `0x12e0`). Google Chrome 156 on the stable channel sends no such extension, so the JA4 is `t13d1517h2_8daaf6152771_cb7bf5808d99` again. Builds since 155.0.8059.31 build 2 sent it, as Chrome for Testing does.
@@ -29,13 +29,13 @@ Released 6 November 2026 as [`v155.0.8059.85-aliasmode.5`](https://github.com/al
 
 ## NEXORA Chromium 155.0.8059.85 build 4
 
-Released 26 October 2026 as [`v155.0.8059.85-aliasmode.4`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.4). Windows x64 archive only. A seed presents the same machine as in build 3: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
+Released 26 October 2026 as an earlier legacy build. Windows x64 archive only. A seed presents the same machine as in build 3: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
 
 - **Keep alive.** [`--nexora-keep-alive`](/reference/switches#nexora-keep-alive) keeps the browser running after its last window closes, with no window and no tray icon, until `Browser.close`. A launcher can read the profile's cookies and storage over the remote debugging connection after the user closes the last window. The startup window and session restore work as before. Pages cannot see the switch.
 
 ## NEXORA Chromium 155.0.8059.85 build 3
 
-Released 24 October 2026 as [`v155.0.8059.85-aliasmode.3`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.3). Windows x64 archive only.
+Released 24 October 2026 as an earlier legacy build. Windows x64 archive only.
 
 - **Languages.** `navigator.languages` lists the whole language list and `Accept-Language` is the last header of a request again, as in Chrome on the stable channel, which does not reduce Accept-Language. Build 2 followed Chrome for Testing, whose field-trial configuration turns the reduction on.
 - **Canvas.** With [`--fingerprint-noise`](/reference/switches#fingerprint-noise), each value of an anti-aliased pixel moves inside a band of values of its profile, so noise applied twice changes nothing. A read written back with `putImageData` reads back unchanged, and a `toDataURL` image decoded and read again equals a direct read; build 2 differed in about 1300 bytes. A 2D canvas that holds only what the page wrote, and any canvas under 16 pixels on a side, reads back exactly, so CreepJS no longer reports "pixel data modified". Alpha-only and rounded hashes still differ per profile.
@@ -45,7 +45,7 @@ Released 24 October 2026 as [`v155.0.8059.85-aliasmode.3`](https://github.com/al
 
 ## NEXORA Chromium 155.0.8059.85 build 2
 
-Released 19 October 2026 as [`v155.0.8059.85-aliasmode.2`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.2). Windows x64 archive only. Profiles on one computer no longer share the values below. Each value is fixed per seed, so a profile keeps it on every launch.
+Released 19 October 2026 as an earlier legacy build. Windows x64 archive only. Profiles on one computer no longer share the values below. Each value is fixed per seed, so a profile keeps it on every launch.
 
 - **Text.** With [`--fingerprint-noise`](/reference/switches#fingerprint-noise), each installed font family draws and measures 1 to 4 parts per thousand larger or smaller. `measureText`, element and range rects, layout, SVG text and canvas text change together and agree with each other, in pages and in workers.
 - **Audio.** With `--fingerprint-noise`, oscillator wave tables and the compressor's makeup gain move by a few units in the last place. `OfflineAudioContext` output and `AnalyserNode` data differ per profile. An `AudioBuffer` a page writes reads back unchanged.
@@ -54,7 +54,7 @@ Released 19 October 2026 as [`v155.0.8059.85-aliasmode.2`](https://github.com/al
 
 ## NEXORA Chromium 155.0.8059.85 build 1
 
-Released 18 October 2026 as [`v155.0.8059.85-aliasmode.1`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.85-aliasmode.1). Windows x64 archive only.
+Released 18 October 2026 as an earlier legacy build. Windows x64 archive only.
 
 - **Chromium 155.0.8059.85.** The browser is Chromium 155.0.8059.85, the Chrome 155 release on Windows stable since 15 October 2026. Client hints report the full version 155.0.8059.85. The 155.0.8059.31 builds reported a version that never shipped to Windows stable. The User-Agent still reads `Chrome/155.0.0.0`.
 - **Seeds.** A seed presents the same machine as in 155.0.8059.31 build 2. `--fingerprint-explain` prints the same values except the `chromium` line and the tables digest on the `catalogue` line, which hashes the Chromium version.
@@ -63,7 +63,7 @@ Released 18 October 2026 as [`v155.0.8059.85-aliasmode.1`](https://github.com/al
 
 ## NEXORA Chromium 155.0.8059.31 build 2
 
-Released 17 October 2026 as [`v155.0.8059.31-aliasmode.2`](https://github.com/aliasmode/nexora-chromium/releases/tag/v155.0.8059.31-aliasmode.2). Windows x64 archive only. A seed presents the same machine as in build 1: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
+Released 17 October 2026 as an earlier legacy build. Windows x64 archive only. A seed presents the same machine as in build 1: the `catalogue` line and the values of `--fingerprint-explain` are unchanged.
 
 - **Scaled displays.** With `--force-device-scale-factor=N`, `devicePixelRatio`, the scale the page is drawn at and the `Sec-CH-DPR` header are all `N`. Build 1 kept the persona's ratio, so at `--force-device-scale-factor=1.5` a page read `devicePixelRatio` 1, was drawn at 1x and stretched, and looked blurred. See [A forced scale factor sets the pixel ratio](/known-gaps#a-forced-scale-factor-sets-the-pixel-ratio).
 - **Window label.** [`--nexora-window-label`](/reference/switches#nexora-window-label) puts a text in front of the native title of every browser window. Pages cannot read it.
