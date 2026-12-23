@@ -23,25 +23,14 @@ root = pathlib.Path(sys.argv[1])
 raw = (os.environ.get("REQUESTED_TARGETS") or "").strip()
 if not raw:
     raw = (os.environ.get("CONFIGURED_TARGETS") or "").strip()
-# This map is the runner-availability gate: a target without a label here
-# cannot be scheduled. Both Linux targets use the pinned linux/amd64 build
-# container, which requires an x64 host, so linux-arm64 cross-compiles on the
-# same runner as linux-x64. windows-x64 builds natively: the windows-2025
-# image carries VS 2022 Build Tools, which vs_toolchain.py autodetects, but it
-# lacks the SDK's Debugging Tools feature and the Visual Studio ATL component,
-# both of which scripts/provision-windows-toolchain.sh installs before the sync.
+# Windows-only release target. Other Chromium GN target files may remain in the source tree,
+# but the product build/release workflows deliberately expose Windows x64 only.
 runner_labels = {
-    "linux-x64": ["warp-ubuntu-latest-x64-32x"],
-    "linux-arm64": ["warp-ubuntu-latest-x64-32x"],
-    "macos-arm64": ["warp-macos-26-arm64-12x"],
-    # Cross-built on the same Apple silicon runner. With macos-arm64 it rides
-    # in that job (also_targets below), so one sync builds both Macs.
-    "macos-x64": ["warp-macos-26-arm64-12x"],
     "windows-x64": ["warp-windows-2025-x64-32x"],
 }
 
 if not raw:
-    raw = ",".join(sorted(runner_labels))
+    raw = "windows-x64"
 
 targets: list[str] = []
 for piece in raw.split(","):
@@ -56,10 +45,7 @@ for piece in raw.split(","):
 if not targets:
     raise SystemExit("no build targets resolved")
 
-# macos-x64 is built after macos-arm64 in the macos-arm64 job when both are
-# requested: the Mac checkout serves both, and a second job would pay for a
-# second sync on the most expensive runner.
-also = {"macos-arm64": ["macos-x64"]}
+also = {}
 include = []
 for target in targets:
     if any(target in also.get(other, []) for other in targets):
