@@ -24,7 +24,7 @@ A release is a GitHub release that holds one archive and one manifest per platfo
     APOSTATE_REQUIRE_NATIVE_GOLDENS=1 python3 scripts/test_profile_resolver.py
     ```
 
-    `sync-packages.py --check` fails and lists the five values while they differ:
+    `sync-packages.py --check` fails if the four launcher-version sites disagree, or if the launcher version is older than the binary release version. When the launcher sites disagree, it prints all five values:
 
     ```text
     package version differs between sites:
@@ -41,7 +41,7 @@ A release is a GitHub release that holds one archive and one manifest per platfo
 
     ```bash
     git tag -a v0.0.1 -m 'NEXORA Chromium 0.0.1'
-    git push origin v0.4.4
+    git push origin v0.0.1
     ```
   </Step>
 
