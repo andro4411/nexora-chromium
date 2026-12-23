@@ -25,7 +25,7 @@ index 0000000..0c5ff9a
 --- /dev/null
 +++ b/base/apostate/profile_noise.cc
 @@ -0,0 +1,67 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +
@@ -98,7 +98,7 @@ index 0000000..c65ce30
 --- /dev/null
 +++ b/base/apostate/profile_noise.h
 @@ -0,0 +1,30 @@
-+// Copyright 2026 The AliasMode Authors
++// Copyright 2026 The NEXORA Authors
 +// Use of this source code is governed by a GPL-3.0 license that can be
 +// found in the LICENSE file.
 +

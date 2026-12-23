@@ -41,7 +41,7 @@ index e00bd96..18f4044 100644
  
  namespace {
  
-+// AliasMode: with --fingerprint-noise, each installed family is drawn and
++// NEXORA: with --fingerprint-noise, each installed family is drawn and
 +// measured 1 to 4 parts per thousand larger or smaller, by a factor fixed per
 +// profile and family. The size is the one input every text surface derives
 +// from -- shaping advances, ink bounds, line metrics, layout boxes, SVG text
