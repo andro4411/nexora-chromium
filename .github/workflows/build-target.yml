@@ -174,7 +174,7 @@ jobs:
           version = pathlib.Path("build/CHROMIUM_VERSION").read_text(encoding="utf-8").strip()
           if version != policy["manifest_contract"]["chromium_version"]:
               raise SystemExit(f"build/CHROMIUM_VERSION {version} disagrees with the release policy")
-          prefix = f"apostate-{version}-{target}."
+          prefix = f"nexora-{version}-{target}."
           names = [name for name in policy["artifacts"]["filenames"] if name.startswith(prefix)]
           if len(names) != 1:
               raise SystemExit(f"release policy does not name exactly one artifact for {target}: {names}")
