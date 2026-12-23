@@ -41,7 +41,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 256,
-      "pattern": "^nexora-159\\\\.0\\\\.8154\\\\.34-windows-x64\\\\.zip$",
+      "pattern": "^nexora-159\\.0\\.8154\\.34-windows-x64\\.zip$",
       "description": "Immutable artifact filename. It is deliberately restricted to the release naming contract and cannot contain a path or credential-bearing URI."
     },
     "sha256": {
@@ -65,26 +65,5 @@
       "description": "Lowercase SHA-256 digest of the build manifest that produced this artifact."
     }
   },
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "platform": {
-            "enum": [
-              "macos-arm64",
-              "macos-x64",
-              "windows-x64"
-            ]
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "artifact": {
-            "pattern": "^nexora-159\\\\.0\\\\.8154\\\\.34-windows-x64\\\\.zip$"
-          }
-        }
-      }
-    }
-  ]
+  "allOf": []
 }
