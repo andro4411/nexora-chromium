@@ -76,11 +76,11 @@ class ContractValidatorTests(unittest.TestCase):
 
     def test_manifest_requires_exactly_the_release_fields(self) -> None:
         value = {
-            "package_version": "0.1.0",
+            "package_version": "0.0.1",
             "chromium_version": CHROMIUM_VERSION,
-            "catalogue_version": 1,
-            "platform": "linux-x64",
-            "artifact": f"apostate-{CHROMIUM_VERSION}-linux-x64.tar.zst",
+            "catalogue_version": 2,
+            "platform": "windows-x64",
+            "artifact": f"nexora-{CHROMIUM_VERSION}-windows-x64.zip",
             "sha256": "a" * 64,
             "source_revision": "b" * 40,
             "patch_series_sha256": "c" * 64,
