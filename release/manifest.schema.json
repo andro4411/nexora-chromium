@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/apostate/apostate/release/manifest.schema.json",
-  "title": "Apostate immutable release manifest",
-  "description": "Machine-readable identity and integrity metadata for one immutable Apostate release artifact. The SHA-256 fields provide integrity: a consumer must hash the complete archive and require an exact match with sha256 before extracting it. Build provenance is attested separately and keylessly by GitHub artifact attestations, verified with `gh attestation verify <artifact> --repo <owner>/<repo>`; there is no detached signature and no long-lived signing key. This manifest contains no credentials or private signing material.",
+  "title": "NEXORA Chromium immutable release manifest",
+  "description": "Machine-readable identity and integrity metadata for one immutable NEXORA Chromium release artifact. The SHA-256 fields provide integrity: a consumer must hash the complete archive and require an exact match with sha256 before extracting it. Build provenance is attested separately and keylessly by GitHub artifact attestations, verified with `gh attestation verify <artifact> --repo <owner>/<repo>`; there is no detached signature and no long-lived signing key. This manifest contains no credentials or private signing material.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -33,10 +33,6 @@
     },
     "platform": {
       "enum": [
-        "linux-x64",
-        "linux-arm64",
-        "macos-arm64",
-        "macos-x64",
         "windows-x64"
       ],
       "description": "The exact binary target represented by artifact."
@@ -45,7 +41,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 256,
-      "pattern": "^apostate-159\\.0\\.8154\\.34-(?:linux-x64|linux-arm64|macos-arm64|macos-x64|windows-x64)\\.(?:tar\\.zst|zip)$",
+      "pattern": "^nexora-159\\\\.0\\\\.8154\\\\.34-windows-x64\\\\.zip$",
       "description": "Immutable artifact filename. It is deliberately restricted to the release naming contract and cannot contain a path or credential-bearing URI."
     },
     "sha256": {
@@ -85,26 +81,7 @@
       "then": {
         "properties": {
           "artifact": {
-            "pattern": "^apostate-159\\.0\\.8154\\.34-(?:macos-arm64|macos-x64|windows-x64)\\.zip$"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "platform": {
-            "enum": [
-              "linux-x64",
-              "linux-arm64"
-            ]
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "artifact": {
-            "pattern": "^apostate-159\\.0\\.8154\\.34-(?:linux-x64|linux-arm64)\\.tar\\.zst$"
+            "pattern": "^nexora-159\\\\.0\\\\.8154\\\\.34-windows-x64\\\\.zip$"
           }
         }
       }
