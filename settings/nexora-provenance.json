@@ -1,0 +1,14 @@
+{
+  "product": "NEXORA Chromium",
+  "upstream": {
+    "project": "Apostate",
+    "repository": "https://github.com/heretic-tech/apostate",
+    "release": "v0.5.1",
+    "source_revision": "13c20998f1f0bdb257ea035bd4fadad37872ed2d"
+  },
+  "chromium": {
+    "version": "159.0.8154.34",
+    "source_revision": "4deb883708d3d25100c5aac2148aafc95dae95ac"
+  },
+  "license": "GPL-3.0"
+}
