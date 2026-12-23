@@ -1064,7 +1064,7 @@ class CompositionTests(unittest.TestCase):
         # 0154); seed 12345 draws the 12-core X1-85, which the 14-core host
         # can serve. Refreshed from the 155.0.8059.12 nightly build
         # (run 36448982772) on 2026-09-29. The optional Windows font packs and
-        # voice variants of 2026-10-19 moved it; AliasMode builds only Windows
+        # voice variants of 2026-10-19 moved it; NEXORA builds only Windows
         # x86, which cannot compose this ARM-host profile, so the new digest is
         # the resolver's, after the native compositor of that build composed
         # byte-identical profiles for the same seeds on its own host. The

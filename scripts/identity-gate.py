@@ -99,7 +99,7 @@ def switches(persona: str, seed: int, variant: str) -> list[str]:
                 f"--fingerprint-hardware-concurrency={cores}", "--fingerprint-noise"]
         if os.name == "nt":
             out += ["--ignore-gpu-blocklist", f"--force-device-scale-factor={scale:g}"]
-        # Every app profile with AliasMode Chromium has a proxy; 203.0.113.0/24 is a documentation range.
+        # Every app profile with NEXORA Chromium has a proxy; 203.0.113.0/24 is a documentation range.
         out += ["--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
                 f"--fingerprint-webrtc-ip=203.0.113.{seed % 254 + 1}"]
     return out
@@ -207,8 +207,8 @@ async function canvas2d() {
   const x = c.getContext("2d");
   x.textBaseline = "top"; x.font = "16px Arial";
   x.fillStyle = "#f60"; x.fillRect(125, 1, 62, 20);
-  x.fillStyle = "#069"; x.fillText("AliasMode identity gate", 2, 15);
-  x.fillStyle = "rgba(102, 204, 0, 0.7)"; x.fillText("AliasMode identity gate", 4, 17);
+  x.fillStyle = "#069"; x.fillText("NEXORA identity gate", 2, 15);
+  x.fillStyle = "rgba(102, 204, 0, 0.7)"; x.fillText("NEXORA identity gate", 4, 17);
   x.beginPath(); x.arc(240, 30, 20, 0, Math.PI * 2); x.strokeStyle = "#a0a"; x.stroke();
   return { pixels: await sha(x.getImageData(0, 0, c.width, c.height).data), dataUrl: await sha(bytes(c.toDataURL())) };
 }

@@ -5,7 +5,7 @@ The compositor draws this table instead of media_topology.json only under
 --fingerprint-media-catalogue=2, so a seed composed without the switch keeps
 the devices it always had. media_topology.json is not touched.
 
-The model is the one AliasMode Firefox draws its media devices from
+The model is the one Firefox draws its media devices from
 (`firefox-data/media-devices.json` in the app, taken from the Camoufox
 launcher): per operating system, the sound cards, headsets, display audio
 outputs and cameras common on desktops, with relative weights and the share of
@@ -136,7 +136,7 @@ LAPTOP_EXCLUDED = re.compile(r"NVIDIA|AMD")
 OFF_MAC = re.compile(r"AirPods")
 
 SOURCE = (
-    "AliasMode Firefox device model (firefox-data/media-devices.json, from the "
+    "Firefox device model (firefox-data/media-devices.json, from the "
     "Camoufox launcher), via scripts/generate-media-topology.py"
 )
 NOTE = (
@@ -293,7 +293,7 @@ def build(model: dict, base: dict) -> dict:
     table["description"] = (
         "enumerateDevices counts and labels, conditioned on the machine class, drawn instead of "
         "media_topology under --fingerprint-media-catalogue=2. Written by "
-        "scripts/generate-media-topology.py from the device model AliasMode Firefox uses; derived, "
+        "scripts/generate-media-topology.py from the device model Firefox uses; derived, "
         "not measured on Chrome."
     )
     return table

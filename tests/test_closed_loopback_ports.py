@@ -1,4 +1,4 @@
-"""--aliasmode-closed-loopback-ports: a listed loopback port answers a page as a free port does."""
+"""--nexora-closed-loopback-ports: a listed loopback port answers a page as a free port does."""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def test_listed_port_answers_as_a_free_port(server, binary, record):
     token = secrets.token_hex(8)
     url = f"{server.origin}/loopback.html?token={token}&listed={listener.port}&free={free}&rounds={ROUNDS}"
     args = [
-        f"--aliasmode-closed-loopback-ports={listener.port}",
+        f"--nexora-closed-loopback-ports={listener.port}",
         # The page then counts as public, as a page from the internet does.
         f"--ip-address-space-overrides=127.0.0.1:{server.port}=public",
     ]
