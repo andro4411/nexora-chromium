@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       targets:
-        description: "Comma-separated targets to build (windows-x64,linux-x64,macos-arm64,macos-x64); empty uses the APOSTATE_BUILD_TARGETS variable"
+        description: "Comma-separated targets to build (windows-x64); empty uses the NEXORA_BUILD_TARGETS variable"
         required: false
         type: string
         default: ""
@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: apostate-build
+  group: nexora-build
   cancel-in-progress: false
 
 env:
@@ -135,7 +135,7 @@ jobs:
         id: resolve
         env:
           REQUESTED_TARGETS: ${{ inputs.targets }}
-          CONFIGURED_TARGETS: ${{ vars.APOSTATE_BUILD_TARGETS }}
+          CONFIGURED_TARGETS: ${{ vars.NEXORA_BUILD_TARGETS }}
         shell: bash
         run: bash scripts/resolve-build-targets.sh >> "$GITHUB_OUTPUT"
       - name: Report resolved targets
@@ -247,5 +247,5 @@ jobs:
           set -euo pipefail
           version="$(python3 -c 'import json;print(json.load(open(".github/release/artifact-policy.json"))["manifest_contract"]["chromium_version"])')"
           gh release create "$RELEASE_TAG" release-inputs/* --verify-tag --draft \
-            --title "AliasMode Chromium $RELEASE_TAG" \
-            --notes "AliasMode Chromium artifacts for Chromium $version. Verify provenance with: gh attestation verify <artifact> --repo $REPOSITORY"
+            --title "NEXORA Chromium $RELEASE_TAG" \
+            --notes "NEXORA Chromium artifacts for Chromium $version. Verify provenance with: gh attestation verify <artifact> --repo $REPOSITORY"
